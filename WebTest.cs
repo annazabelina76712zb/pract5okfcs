@@ -92,6 +92,98 @@ namespace TestProject_5
             Assert.Equal("Неверный логин или пароль.", login.Text);
             _webdriver.Quit();
         }
+        [Fact]
+        public void CheckSignIn()
+        {
+            _webdriver.Url = "https://test.webmx.ru/";
+            var reg = "//*[@id=\"authSection\"]";
+            Thread.Sleep(3000);
+            IWebElement inputUser = _webdriver.FindElement(By.Id("authUsername"));
+            IWebElement inputPass = _webdriver.FindElement(By.Id("authPassword"));
+            inputUser.SendKeys("annaA");
+            inputPass.SendKeys("123AAA");
+            IWebElement regbtn = _webdriver.FindElement(By.Id("authSubmit"));
+            Thread.Sleep(3000);
+            regbtn.Click();
+            Thread.Sleep(3000);
+            //IWebElement msgBox = _webdriver.FindElement(By.XPath("//*[@id=\"message\"]"));
+            //Assert.Equal("Неверный логин или пароль.", msgBox.Text);
+            _webdriver.Quit();
+
+
+        }
+        [Fact]
+        public void CheckSignInError()
+        {
+            _webdriver.Url = "https://test.webmx.ru/";
+            var reg = "//*[@id=\"authSection\"]";
+            Thread.Sleep(3000);
+            IWebElement inputUser = _webdriver.FindElement(By.Id("authUsername"));
+            IWebElement inputPass = _webdriver.FindElement(By.Id("authPassword"));
+            inputUser.SendKeys("an32naA");
+            inputPass.SendKeys("123AAA");
+            IWebElement regbtn = _webdriver.FindElement(By.Id("authSubmit"));
+            Thread.Sleep(3000);
+            regbtn.Click();
+            Thread.Sleep(3000);
+            //IWebElement msgBox = _webdriver.FindElement(By.XPath("//*[@id=\"message\"]"));
+            //Assert.Equal("Неверный логин или пароль.", msgBox.Text);
+            _webdriver.Quit();
+
+
+        }
+        [Fact]
+        public void CheckBtnOut()
+        {
+            //*[@id="userPanel"]
+            //*[@id="logoutBtn"]
+            _webdriver.Url = "https://test.webmx.ru/";
+            var reg = "//*[@id=\"authSection\"]";
+            Thread.Sleep(3000);
+            IWebElement inputUser = _webdriver.FindElement(By.Id("authUsername"));
+            IWebElement inputPass = _webdriver.FindElement(By.Id("authPassword"));
+            inputUser.SendKeys("annaA");
+            inputPass.SendKeys("123AAA");
+            IWebElement regbtn = _webdriver.FindElement(By.Id("authSubmit"));
+            Thread.Sleep(3000);
+            regbtn.Click();
+            Thread.Sleep(3000);
+            IWebElement btn = _webdriver.FindElement(By.Id("logoutBtn"));
+            btn.Click();
+            Thread.Sleep(3000);
+            //IWebElement msgBox = _webdriver.FindElement(By.XPath("//*[@id=\"message\"]"));
+            //Assert.Equal("Неверный логин или пароль.", msgBox.Text);
+            _webdriver.Quit();
+
+
+        }
+        [Fact]
+        public void CheckAddNote()
+        {
+            
+            _webdriver.Url = "https://test.webmx.ru/";
+            var reg = "//*[@id=\"authSection\"]";
+            IWebElement inputUser = _webdriver.FindElement(By.Id("authUsername"));
+            IWebElement inputPass = _webdriver.FindElement(By.Id("authPassword"));
+            inputUser.SendKeys("annaA");
+            inputPass.SendKeys("123AAA");
+            IWebElement regbtn = _webdriver.FindElement(By.Id("authSubmit"));
+            regbtn.Click();
+            IWebElement btn = _webdriver.FindElement(By.Id("logoutBtn"));
+            btn.Click();
+            Thread.Sleep(3000);
+            IWebElement title = _webdriver.FindElement(By.Id("noteTitle"));
+            IWebElement content = _webdriver.FindElement(By.Id("noteContent"));
+            inputUser.SendKeys("Важно");
+            inputPass.SendKeys("12345678910");
+            Thread.Sleep(2000);
+            IWebElement btnAdd = _webdriver.FindElement(By.Id("submit"));
+            btn.Click();
+            Thread.Sleep(3000);
+            _webdriver.Quit();
+
+
+        }
     }
     
 }
